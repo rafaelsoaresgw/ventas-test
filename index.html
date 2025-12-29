@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSO STORE - Painel de Controle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-10 flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/5 pb-8">
+            <div>
+                <h1 class="text-3xl font-black text-cyan-400 tracking-tighter italic">RSO <span class="text-white not-italic">STORE LAB</span></h1>
+                <p class="text-gray-500 text-sm">Gerenciamento de Pedidos e Logística em Tempo Real</p>
+            </div>
+            <div class="flex gap-3">
+                <span class="bg-green-500/10 text-green-500 border border-green-500/20 px-4 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> SERVIDOR ATIVO
+                </span>
+                <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-4 py-1 rounded-full text-xs font-bold">
+                    MODO DE TESTE
+                </span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <section class="lg:col-span-4 space-y-6">
+                <h2 class="text-lg font-bold flex items-center gap-2 mb-4 uppercase tracking-widest text-gray-400">
+                    <span class="w-1 h-5 bg-cyan-500 rounded-full"></span> Produtos
+                </h2>
+                
+                <div class="glass p-6 rounded-[2rem] group transition-all hover:border-cyan-500/50">
+                    <div class="aspect-video bg-slate-800 rounded-2xl mb-4 flex items-center justify-center border border-white/5 overflow-hidden">
+                        <div class="text-center">
+                            <span class="block text-3xl mb-1">🚀</span>
+                            <span class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Digital Service</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Landing Page Elite</h3>
+                    <p class="text-gray-400 text-xs mb-6 leading-relaxed">Alta conversão, SEO otimizado e coleta de dados de entrega ativada via Stripe.</p>
+                    
+                    <div class="space-y-3">
+                        <a href="https://buy.stripe.com/test_3cI3cveGHeKf3ly69Z2sM00" target="_blank" 
+                           class="block w-full bg-white text-black text-center py-3 rounded-xl font-black text-sm hover:bg-cyan-400 transition-colors">
+                            TESTAR COMPRA REAL
+                        </a>
+                        <button onclick="abrirCheckoutSimulado()" 
+                                class="block w-full border border-white/10 text-gray-400 text-center py-3 rounded-xl font-bold text-xs hover:bg-white/5 transition-colors">
+                            SIMULAR PEDIDO RÁPIDO
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lg:col-span-8">
+                <h2 class="text-lg font-bold flex items-center gap-2 mb-4 uppercase tracking-widest text-green-400">
+                    <span class="w-1 h-5 bg-green-500 rounded-full"></span> Pedidos Recebidos
+                </h2>
+                
+                <div class="glass rounded-[2rem] overflow-hidden min-h-[500px]">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-white/5 text-[10px] uppercase tracking-widest text-gray-400">
+                                    <th class="p-6">ID Pedido</th>
+                                    <th class="p-6">Cliente</th>
+                                    <th class="p-6">Endereço de Entrega</th>
+                                    <th class="p-6">Status</th>
+                                    <th class="p-6 text-right">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-pedidos" class="divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                    <div id="vazio-msg" class="py-20 text-center text-gray-600 italic">
+                        <p>Aguardando notificações do sistema de pagamento...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="modal-checkout" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="glass p-8 rounded-[2.5rem] max-w-md w-full border-cyan-500/30">
+            <h2 class="text-2xl font-black mb-2 italic text-cyan-400">CHECKOUT LAB</h2>
+            <p class="text-gray-400 text-xs mb-8 uppercase tracking-widest">Simulação de coleta de dados</p>
+            
+            <div class="space-y-4">
+                <input id="nome-cliente" type="text" placeholder="Nome Completo" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-cyan-500 text-sm">
+                <input id="email-cliente" type="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-cyan-500 text-sm">
+                <textarea id="end-cliente" placeholder="Endereço Completo (Rua, Nº, CEP, Cidade)" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-cyan-500 text-sm h-24"></textarea>
+                
+                <button onclick="processarPedido()" class="w-full bg-cyan-500 text-black font-black py-4 rounded-2xl hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20">
+                    CONFIRMAR PAGAMENTO
+                </button>
+                <button onclick="fecharCheckout()" class="w-full text-gray-500 text-xs font-bold uppercase py-2">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
